@@ -9,3 +9,5 @@
 **Stretch S7 và S9:** Codex hỗ trợ chạy ba kiểm thử công khai. Ca S7 trả `HOLD` vì có feature đến muộn và một đơn xuất hiện ở cả hai split. Hai ca S9 xác nhận đổi `km` sang `m` là `major`, tỷ lệ trung vị ×1.000 bị `BLOCK`, và dữ liệu nền rỗng trả `NO_DATA`.
 
 **Stretch S6:** Codex hỗ trợ chạy kiểm thử công khai. Ca mẫu cảnh báo khi khối lượng còn 26% mức nền, dữ liệu đã 19 phút so với ngưỡng 15 phút, khối lượng rơi dưới dải nền và tỷ trọng `paid` còn 4%. SLO vẫn đạt với 199/200 lượt tốt và còn một nửa ngân sách lỗi.
+
+**Stretch S8 và S11:** Codex hỗ trợ chạy kiểm thử công khai. [Kế hoạch S8](../results/stretch/erasure_plan.json) ghi hai đề xuất xóa, một tài sản giữ theo legal hold và một tài sản chuyển cấp vì thiếu owner; đây là kế hoạch, không thực thi xóa. S11 mô phỏng 10 sự kiện hợp lệ và suy ra 3 cạnh khi DAG thành công; khi publish_gold lỗi, chỉ có 8 sự kiện và task phục vụ agent không chạy.
