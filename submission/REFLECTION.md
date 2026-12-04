@@ -7,3 +7,5 @@
 | Mức dùng AI theo RULES, công cụ và phần đã dùng nếu có, cùng cách tự kiểm. | Dùng Codex để đọc đặc tả, hỗ trợ kiểm tra lỗi CP1–CP5, kiểm tra CP6 và soát báo cáo/phản tư từ kết quả thật. Bằng chứng kiểm tra: các checkpoint, `run.py test`, `run.py all` và `evaluate.py`; khi rà bản nháp, đối chiếu lại số liệu, ID và kết luận với các tệp kết quả được dẫn. |
 
 **Stretch S7 và S9:** Codex hỗ trợ chạy ba kiểm thử công khai. Ca S7 trả `HOLD` vì có feature đến muộn và một đơn xuất hiện ở cả hai split. Hai ca S9 xác nhận đổi `km` sang `m` là `major`, tỷ lệ trung vị ×1.000 bị `BLOCK`, và dữ liệu nền rỗng trả `NO_DATA`.
+
+**Stretch S6:** Codex hỗ trợ chạy kiểm thử công khai. Ca mẫu cảnh báo khi khối lượng còn 26% mức nền, dữ liệu đã 19 phút so với ngưỡng 15 phút, khối lượng rơi dưới dải nền và tỷ trọng `paid` còn 4%. SLO vẫn đạt với 199/200 lượt tốt và còn một nửa ngân sách lỗi.
