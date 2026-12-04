@@ -11,3 +11,7 @@
 **Stretch S6:** Codex hỗ trợ chạy kiểm thử công khai. Ca mẫu cảnh báo khi khối lượng còn 26% mức nền, dữ liệu đã 19 phút so với ngưỡng 15 phút, khối lượng rơi dưới dải nền và tỷ trọng `paid` còn 4%. SLO vẫn đạt với 199/200 lượt tốt và còn một nửa ngân sách lỗi.
 
 **Stretch S8 và S11:** Codex hỗ trợ chạy kiểm thử công khai. [Kế hoạch S8](../results/stretch/erasure_plan.json) ghi hai đề xuất xóa, một tài sản giữ theo legal hold và một tài sản chuyển cấp vì thiếu owner; đây là kế hoạch, không thực thi xóa. S11 mô phỏng 10 sự kiện hợp lệ và suy ra 3 cạnh khi DAG thành công; khi publish_gold lỗi, chỉ có 8 sự kiện và task phục vụ agent không chạy.
+
+**Stretch S10 và S13:** Codex hỗ trợ chạy kiểm thử công khai. Ca S10 xác nhận charter có một A; sự cố INC-20 cần phản hồi trước 07:40 UTC và chỉ thông báo consumer đọc cột bị ảnh hưởng. Ca S13 kiểm tra định dạng metric, nhãn có dấu nháy, và việc batch HOLD không cập nhật mốc thành công.
+
+**Stretch S5, S12 và S14:** Codex hỗ trợ chạy kiểm thử công khai. S5 dùng chế độ mock và phát hiện bốn sai lệch trong [kết quả rà bản nháp](../results/stretch/draft_review.json). S12 chặn huấn luyện khi Gold HOLD và nối snapshot đã công bố với sự kiện lineage; phép thử SQLite tùy chọn cần extra obs. S14 kiểm tra hạn lưu, legal hold và hạn xử lý yêu cầu theo quy ước fixture; mã chỉ lập kế hoạch, không xóa dữ liệu.

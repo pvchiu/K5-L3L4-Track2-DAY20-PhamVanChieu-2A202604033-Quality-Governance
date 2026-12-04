@@ -5,7 +5,15 @@ rồi Prometheus scrape Pushgateway với honor_labels: true. Bài này viết �
 bằng tay để hiểu nó; khi làm thật có thể dùng prometheus-client (CollectorRegistry + push_to_gateway).
 """
 
+from math import isfinite
+
+from lib.clock import parse_utc
+
 ACTION_LEVEL = {"PASS": 0, "WARN": 1, "QUARANTINE": 2, "HOLD": 3}
+
+
+def _escape_label(value: str) -> str:
+    return value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 
 
 def render_metrics(rules: list, batch_action: str, finished_at: str) -> str:
@@ -20,7 +28,34 @@ def render_metrics(rules: list, batch_action: str, finished_at: str) -> str:
     Nhãn sắp theo tên; giá trị nhãn thoát \\ thành \\\\, " thành \\" và xuống dòng thành \\n.
     Mẫu trong cùng họ sắp theo rule_id. Văn bản kết thúc bằng một ký tự xuống dòng.
     """
-    raise NotImplementedError("TODO S13: render_metrics")
+    ratios, counts = [], []
+    for rule in sorted(rules, key=lambda row: row["rule_id"]):
+        dimension = _escape_label(rule["dimension"])
+        rule_id = _escape_label(rule["rule_id"])
+        labels = f'{{dimension="{dimension}",rule_id="{rule_id}"}}'
+        rate = rule["pass_rate"]
+        if rate is not None:
+            if not isfinite(rate) or not 0 <= rate <= 100:
+                raise ValueError("Tỷ lệ đạt phải hữu hạn và trong khoảng 0–100")
+            ratios.append((labels, round(rate / 100, 4)))
+        counts.append((labels, rule["eligible_count"]))
+
+    families = [
+        ("rule_pass_ratio", "Fraction of eligible units that passed.", ratios),
+        ("rule_eligible_rows", "Number of eligible units.", counts),
+        ("batch_action_level", "Batch action: PASS 0, WARN 1, QUARANTINE 2, HOLD 3.",
+         [("", ACTION_LEVEL[batch_action])]),
+    ]
+    if batch_action in {"PASS", "WARN"}:
+        timestamp = parse_utc(finished_at).timestamp()
+        families.append(("last_success_timestamp_seconds", "Time of the last successful batch.", [("", timestamp)]))
+
+    lines = []
+    for suffix, help_text, samples in families:
+        name = f"n20_quality_{suffix}"
+        lines.extend([f"# HELP {name} {help_text}", f"# TYPE {name} gauge"])
+        lines.extend(f"{name}{labels} {value}" for labels, value in samples)
+    return "\n".join(lines) + "\n"
 
 
 def push_metrics(text: str, gateway_url: str, job: str = "n20_quality") -> int:
